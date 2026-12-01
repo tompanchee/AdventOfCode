@@ -10,10 +10,16 @@ YEAR=$1
 DAY=$2
 DAY_PADDED=$(printf "%02d" "$DAY")
 
+# Navigate to project root directory
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "${SCRIPT_DIR}/.."
+
 # --- Configuration ---
 SOLUTION_FILE="AocWebApp.sln"
+MAIN_PROJ_FILE="App/App.csproj"
 SOLVERS_DIR="Solvers"
 COMMON_PROJ_PATH="../../../Common/Common.csproj"
+TARGET_FRAMEWORK="net8.0"
 
 # --- Create Project ---
 PROJ_NAME="Y${YEAR:2}-Day${DAY_PADDED}"
@@ -22,13 +28,16 @@ PROJ_FILE="${PROJ_DIR}/${PROJ_NAME}.csproj"
 PROJ_NAMESPACE="Y${YEAR:2}_Day${DAY_PADDED}"
 
 mkdir -p "${PROJ_DIR}"
-dotnet new classlib -n "${PROJ_NAME}" -o "${PROJ_DIR}" --force
+dotnet new classlib -n "${PROJ_NAME}" -o "${PROJ_DIR}" -f "${TARGET_FRAMEWORK}" --force
 
 # --- Add to Solution ---
 dotnet sln "${SOLUTION_FILE}" add "${PROJ_FILE}"
 
 # --- Add Reference to Common ---
 (cd "${PROJ_DIR}" && dotnet add reference "${COMMON_PROJ_PATH}")
+
+# --- Add Reference to Main Project ---
+dotnet add "${MAIN_PROJ_FILE}" reference "${PROJ_FILE}"
 
 # --- Create Solver.cs ---
 SOLVER_FILE="${PROJ_DIR}/Solver.cs"

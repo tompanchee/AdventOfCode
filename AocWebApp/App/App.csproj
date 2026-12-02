@@ -52,6 +52,7 @@
         <ProjectReference Include="..\Solvers\2025\Y25-Day04\Y25-Day04.csproj" />
         <ProjectReference Include="..\Solvers\2025\Y25-Day05\Y25-Day05.csproj" />
         <ProjectReference Include="..\Solvers\2026\Y26-Day01\Y26-Day01.csproj" />
+        <ProjectReference Include="..\Solvers\2026\Y26-Day02\Y26-Day02.csproj" />
     </ItemGroup>
 
 </Project>
